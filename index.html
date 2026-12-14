@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preço iPhone 18 Pro Max Hoje</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;text-align:center;padding:20px}
+.card{background:#fff;padding:20px;margin:15px auto;max-width:400px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.preco{font-size:32px;font-weight:bold;color:#0071e3}
+a{display:inline-block;margin-top:10px;background:#0071e3;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>iPhone 18 Pro Max 256GB</h1>
+<p id="atualizado">Carregando...</p>
+<div id="lista"></div>
+
+<script>
+fetch('precos.json?v=' + Date.now())
+.then(r => r.json())
+.then(dados => {
+  document.getElementById('atualizado').innerText = 'Atualizado em: ' + dados.atualizado_em;
+  let html = '';
+  dados.precos.forEach(item => {
+    let preco = item.preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    html += `<div class="card">
+      <h2>${item.loja}</h2>
+      <div class="preco">${preco}</div>
+      <p>${item.titulo}</p>
+      <a href="${item.link}" target="_blank">Ver Oferta</a>
+    </div>`;
+  });
+  document.getElementById('lista').innerHTML = html;
+});
+</script>
+</body>
+</html>

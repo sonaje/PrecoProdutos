@@ -1,0 +1,22 @@
+name: Atualizar Preco
+on:
+  schedule:
+    - cron: '0 * * * *'  # roda a cada 1 hora
+  workflow_dispatch: # permite rodar manualmente
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: pip install requests
+      - run: python scraper.py
+      - run: |
+          git config user.name "bot"
+          git config user.email "bot@bot.com"
+          git add precos.json
+          git commit -m "atualiza preco" || echo "sem mudanca"
+          git push
